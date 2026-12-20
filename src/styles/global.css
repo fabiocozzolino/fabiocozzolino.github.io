@@ -72,6 +72,8 @@ h3 { font-size: 1.3rem; margin: .5rem 0 0; letter-spacing: -.035em; }
 .footer .nav { gap: 1.1rem; font-size: .85rem; }
 .shell { max-width: 780px; margin-inline: auto; padding-top: 3rem; }
 .article-header { margin-bottom: 2rem; }
+.article-header .back-link { display: block; width: fit-content; margin-bottom: 1.75rem; }
+.article-header .section-kicker { display: block; margin-bottom: .75rem; }
 .article-header h1 { font-size: clamp(2.3rem, 5vw, 4.1rem); line-height: 1.07; }
 .article-header em { font-style: normal; color: var(--blue); }
 .back-link { color: var(--blue); font-size: .9rem; }
