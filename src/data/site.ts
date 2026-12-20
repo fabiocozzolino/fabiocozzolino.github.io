@@ -1,8 +1,7 @@
 export const profile = {
   name: 'Fabio Cozzolino',
-  title: 'VP of Engineering',
   location: 'Italy',
-  bio: 'I build the conditions for strong engineering teams to scale: clear technical strategy, durable culture, and alignment between people, systems, and business outcomes.',
+  bio: 'Notes on software, systems and the people who build them, shaped by nearly 30 years of practice.',
   email: '',
   linkedin: 'https://www.linkedin.com/in/cozzolinofabio/',
   github: 'https://github.com/fabiocozzolino',
