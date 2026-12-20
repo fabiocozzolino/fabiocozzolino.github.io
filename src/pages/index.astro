@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import HighlightCarousel from '../components/HighlightCarousel.astro';
 import { getCollection, type CollectionEntry } from 'astro:content';
 
 const posts: CollectionEntry<'blog'>[] = await getCollection('blog', ({ data }) => !data.draft);
@@ -15,6 +16,13 @@ const highlights = [
     topic: 'CQRS',
     headline: 'When is CQRS worth the complexity?',
     summary: 'Separating reads and writes can help each scale independently. It also adds implementation and maintenance costs.',
+  },
+  {
+    permalink: '/migrate-your-monolith-to-azure/',
+    label: 'Migration perspective',
+    topic: 'Azure',
+    headline: 'Migrate your Monolith to Azure… and beyond',
+    summary: 'The right migration starts with the reason for moving. Explore how system boundaries and dependencies shape what comes next.',
   },
 ].flatMap((highlight) => {
   const post = posts.find((entry) => entry.data.permalink === highlight.permalink);
@@ -49,22 +57,9 @@ const highlights = [
       <footer class="quote-credit">— <cite>Antoine de Saint-Exupéry</cite> · <a href="/keep-it-simple/">Keep It Simple!</a></footer>
     </blockquote>
   </section>
-  {highlights.length > 0 && <section class="highlights-section" aria-labelledby="highlights-title">
-    <div class="section-heading"><h2 id="highlights-title">Highlight notes</h2></div>
-    <div class="highlight-list">
-      {highlights.map((highlight) => <article class="highlight-note">
-        <div class="highlight-copy">
-          <p class="eyebrow">{highlight.label}</p>
-          <h3>{highlight.headline}</h3>
-          <p class="highlight-summary">{highlight.summary}</p>
-        </div>
-        <div class="highlight-action">
-          <span class="highlight-tag">{highlight.topic}</span>
-          <a class="text-action" href={hrefFor(highlight.post)} aria-label={`Read the note: ${highlight.post.data.title}`}>Read the note <span aria-hidden="true">→</span></a>
-        </div>
-      </article>)}
-    </div>
-  </section>}
+  {highlights.length > 0 && <HighlightCarousel
+    highlights={highlights.map(({ post, ...highlight }) => ({ ...highlight, href: hrefFor(post) }))}
+  />}
   <section id="notes" class="notes-section" aria-labelledby="notes-title">
     <div class="section-heading"><h2 id="notes-title">Notes</h2><a class="text-action" href="/archive/">All notes <span aria-hidden="true">→</span></a></div>
     <div class="note-grid">

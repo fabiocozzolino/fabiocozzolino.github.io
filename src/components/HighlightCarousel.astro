@@ -1,0 +1,98 @@
+---
+interface Props {
+  highlights: {
+    label: string;
+    topic: string;
+    headline: string;
+    summary: string;
+    href: string;
+  }[];
+}
+const { highlights } = Astro.props;
+---
+<section class="highlights-section" aria-labelledby="highlights-title" aria-roledescription="carousel" data-highlight-carousel>
+  <div class="section-heading"><h2 id="highlights-title">Highlight notes</h2></div>
+  <div class="highlight-viewport" data-highlight-viewport tabindex="0" role="group" aria-label="Highlighted notes">
+    {highlights.map((highlight, index) => <article
+      class="highlight-note"
+      aria-roledescription="slide"
+      aria-label={`${index + 1} of ${highlights.length}: ${highlight.headline}`}
+    >
+      <div class="highlight-context">
+        <p class="eyebrow">{highlight.label}</p>
+        <p class="highlight-topic">{highlight.topic}</p>
+      </div>
+      <div class="highlight-copy">
+        <h3>{highlight.headline}</h3>
+        <p class="highlight-summary">{highlight.summary}</p>
+        <a class="text-action" href={highlight.href}>Read the note <span aria-hidden="true">→</span><span class="sr-only">: {highlight.headline}</span></a>
+      </div>
+    </article>)}
+  </div>
+  {highlights.length > 1 && <div class="highlight-controls" data-highlight-controls hidden>
+    <div class="highlight-indicators" aria-label="Choose a highlight">
+      {highlights.map((highlight, index) => <button
+        type="button"
+        class="highlight-dot"
+        data-highlight-index={index}
+        aria-label={`Show ${highlight.headline}`}
+        aria-current={index === 0 ? 'true' : undefined}
+      ><span aria-hidden="true"></span></button>)}
+    </div>
+    <span class="highlight-count" data-highlight-count aria-live="polite" aria-atomic="true">1 / {highlights.length}</span>
+    <div class="highlight-arrows">
+      <button type="button" data-highlight-prev aria-label="Previous highlight">←</button>
+      <button type="button" data-highlight-next aria-label="Next highlight">→</button>
+    </div>
+  </div>}
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-highlight-carousel]').forEach((carousel) => {
+    const viewport = carousel.querySelector<HTMLElement>('[data-highlight-viewport]');
+    const controls = carousel.querySelector<HTMLElement>('[data-highlight-controls]');
+    if (!viewport || !controls || carousel.dataset.ready) return;
+    carousel.dataset.ready = 'true';
+    const slides = Array.from(viewport.querySelectorAll<HTMLElement>('.highlight-note'));
+    const dots = Array.from(controls.querySelectorAll<HTMLButtonElement>('[data-highlight-index]'));
+    const count = controls.querySelector<HTMLElement>('[data-highlight-count]');
+    let active = 0;
+    const update = () => {
+      const nearest = slides.reduce((best, slide, index) =>
+        Math.abs(slide.offsetLeft - viewport.scrollLeft) < Math.abs(slides[best].offsetLeft - viewport.scrollLeft) ? index : best, 0);
+      active = nearest;
+      dots.forEach((dot, index) => {
+        if (index === active) dot.setAttribute('aria-current', 'true');
+        else dot.removeAttribute('aria-current');
+      });
+      if (count && count.textContent !== `${active + 1} / ${slides.length}`) count.textContent = `${active + 1} / ${slides.length}`;
+    };
+    const goTo = (index: number) => {
+      const target = (index + slides.length) % slides.length;
+      viewport.scrollTo({
+        left: slides[target].offsetLeft,
+        behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+      });
+    };
+    let frame = 0;
+    viewport.addEventListener('scroll', () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(update);
+    }, { passive: true });
+    controls.querySelector('[data-highlight-prev]')?.addEventListener('click', () => goTo(active - 1));
+    controls.querySelector('[data-highlight-next]')?.addEventListener('click', () => goTo(active + 1));
+    dots.forEach((dot, index) => dot.addEventListener('click', () => goTo(index)));
+    viewport.addEventListener('keydown', (event) => {
+      if (event.target !== viewport) return;
+      if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+        event.preventDefault();
+        goTo(active + (event.key === 'ArrowRight' ? 1 : -1));
+      }
+    });
+    if ('ResizeObserver' in window) {
+      new ResizeObserver(() => viewport.scrollTo({ left: slides[active].offsetLeft, behavior: 'instant' })).observe(viewport);
+    }
+    controls.hidden = false;
+    update();
+  });
+</script>
