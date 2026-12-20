@@ -39,11 +39,6 @@ const { highlights } = Astro.props;
         aria-current={index === 0 ? 'true' : undefined}
       ><span aria-hidden="true"></span></button>)}
     </div>
-    <span class="highlight-count" data-highlight-count aria-live="polite" aria-atomic="true">1 / {highlights.length}</span>
-    <div class="highlight-arrows">
-      <button type="button" data-highlight-prev aria-label="Previous highlight">←</button>
-      <button type="button" data-highlight-next aria-label="Next highlight">→</button>
-    </div>
   </div>}
 </section>
 
@@ -55,8 +50,19 @@ const { highlights } = Astro.props;
     carousel.dataset.ready = 'true';
     const slides = Array.from(viewport.querySelectorAll<HTMLElement>('.highlight-note'));
     const dots = Array.from(controls.querySelectorAll<HTMLButtonElement>('[data-highlight-index]'));
-    const count = controls.querySelector<HTMLElement>('[data-highlight-count]');
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
     let active = 0;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    let hovering = false;
+    let focused = false;
+    const schedule = () => {
+      clearTimeout(timer);
+      if (reducedMotion.matches || hovering || focused || document.hidden) return;
+      timer = setTimeout(() => {
+        goTo(active + 1);
+        schedule();
+      }, 10_000);
+    };
     const update = () => {
       const nearest = slides.reduce((best, slide, index) =>
         Math.abs(slide.offsetLeft - viewport.scrollLeft) < Math.abs(slides[best].offsetLeft - viewport.scrollLeft) ? index : best, 0);
@@ -65,34 +71,44 @@ const { highlights } = Astro.props;
         if (index === active) dot.setAttribute('aria-current', 'true');
         else dot.removeAttribute('aria-current');
       });
-      if (count && count.textContent !== `${active + 1} / ${slides.length}`) count.textContent = `${active + 1} / ${slides.length}`;
     };
     const goTo = (index: number) => {
       const target = (index + slides.length) % slides.length;
       viewport.scrollTo({
         left: slides[target].offsetLeft,
-        behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+        behavior: reducedMotion.matches ? 'instant' : 'smooth',
       });
     };
     let frame = 0;
     viewport.addEventListener('scroll', () => {
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(update);
+      schedule();
     }, { passive: true });
-    controls.querySelector('[data-highlight-prev]')?.addEventListener('click', () => goTo(active - 1));
-    controls.querySelector('[data-highlight-next]')?.addEventListener('click', () => goTo(active + 1));
-    dots.forEach((dot, index) => dot.addEventListener('click', () => goTo(index)));
+    dots.forEach((dot, index) => dot.addEventListener('click', () => { goTo(index); schedule(); }));
     viewport.addEventListener('keydown', (event) => {
       if (event.target !== viewport) return;
       if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
         event.preventDefault();
         goTo(active + (event.key === 'ArrowRight' ? 1 : -1));
+        schedule();
       }
     });
+    carousel.addEventListener('mouseenter', () => { hovering = true; schedule(); });
+    carousel.addEventListener('mouseleave', () => { hovering = false; schedule(); });
+    carousel.addEventListener('focusin', () => { focused = true; schedule(); });
+    carousel.addEventListener('focusout', (event) => {
+      if (event.relatedTarget instanceof Node && carousel.contains(event.relatedTarget)) return;
+      focused = false;
+      schedule();
+    });
+    document.addEventListener('visibilitychange', schedule);
+    reducedMotion.addEventListener('change', schedule);
     if ('ResizeObserver' in window) {
       new ResizeObserver(() => viewport.scrollTo({ left: slides[active].offsetLeft, behavior: 'instant' })).observe(viewport);
     }
     controls.hidden = false;
     update();
+    schedule();
   });
 </script>
