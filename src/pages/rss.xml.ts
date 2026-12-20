@@ -7,7 +7,7 @@ export async function GET(context) {
     .sort((a, b) => b.data.pubDatetime.valueOf() - a.data.pubDatetime.valueOf());
 
   return rss({
-    title: `${profile.name} | ${profile.title}`,
+    title: `${profile.name} | Notes`,
     description: profile.bio,
     site: context.site ?? 'https://www.fabiocozzolino.eu',
     items: posts.map((post) => ({

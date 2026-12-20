@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getCollection, type CollectionEntry } from 'astro:content';
+const posts: CollectionEntry<'blog'>[] = await getCollection('blog', ({ data }) => !data.draft);
+posts.sort((a, b) => b.data.pubDatetime.valueOf() - a.data.pubDatetime.valueOf());
+const years = [...new Set(posts.map((post) => post.data.pubDatetime.getUTCFullYear()))];
+---
+<BaseLayout title="Notes | Fabio Cozzolino" description="Browse the complete archive of notes by Fabio Cozzolino.">
+  <section class="article shell archive-page">
+    <header class="article-header"><p class="eyebrow">Personal notebook</p><h1>Notes</h1></header>
+    <label class="archive-search">Search notes
+      <input id="archive-search" type="search" placeholder="Title or topic" />
+    </label>
+    <p id="archive-status" class="archive-status" aria-live="polite"></p>
+    {years.map((year) => <section class="archive-year">
+      <h2>{year}</h2>
+      <ul>{posts.filter((post) => post.data.pubDatetime.getUTCFullYear() === year).map((post) =>
+        <li data-note={`${post.data.title} ${post.data.tags.join(' ')}`.toLowerCase()}>
+          <a href={post.data.permalink ?? `/${post.id}/`}>{post.data.title}</a>
+          <span>{post.data.tags.slice(0, 2).join(' · ')}</span>
+        </li>)}
+      </ul>
+    </section>)}
+  </section>
+  <script>
+    const search = document.querySelector<HTMLInputElement>('#archive-search');
+    const status = document.querySelector<HTMLElement>('#archive-status');
+    search?.addEventListener('input', () => {
+      const query = search.value.trim().toLowerCase();
+      let count = 0;
+      document.querySelectorAll<HTMLElement>('.archive-year').forEach((section) => {
+        let visible = 0;
+        section.querySelectorAll<HTMLElement>('[data-note]').forEach((item) => {
+          item.hidden = !item.dataset.note?.includes(query);
+          if (!item.hidden) visible++;
+        });
+        section.hidden = visible === 0;
+        count += visible;
+      });
+      if (status) status.textContent = query ? `${count} notes found` : '';
+    });
+  </script>
+</BaseLayout>
