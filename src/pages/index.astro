@@ -14,8 +14,7 @@ const decision = posts.find((post) => post.data.permalink === '/CQRS-with-NET-an
   <section class="precision-hero" aria-labelledby="home-title">
     <div class="hero-copy">
       <p class="eyebrow"><span class="signal" aria-hidden="true"></span> Personal notebook</p>
-      <h1 id="home-title" class="home-quote">“Perfection is achieved not when there is nothing more to add, but when there is nothing left to take away.”</h1>
-      <p class="quote-credit">— <cite>Antoine de Saint-Exupéry</cite> · <a href="/keep-it-simple/">Keep It Simple!</a></p>
+      <h1 id="home-title">Software.<br />Systems.<br />People.</h1>
       <p class="hero-intro">I write about building software, the choices behind it and what experience teaches along the way. Nearly 30 years of practice.</p>
     </div>
     <div class="hero-figure">
@@ -32,6 +31,12 @@ const decision = posts.find((post) => post.data.permalink === '/CQRS-with-NET-an
       </svg>
       <p>Context · Choice · Consequence</p>
     </div>
+  </section>
+  <section class="home-quote-section" aria-label="A thought on simplicity">
+    <blockquote>
+      <p>“Perfection is achieved not when there is nothing more to add, but when there is nothing left to take away.”</p>
+      <footer class="quote-credit">— <cite>Antoine de Saint-Exupéry</cite> · <a href="/keep-it-simple/">Keep It Simple!</a></footer>
+    </blockquote>
   </section>
   {decision && <section class="decision-panel" aria-labelledby="decision-title">
     <p class="eyebrow">Decision behind the note</p>
