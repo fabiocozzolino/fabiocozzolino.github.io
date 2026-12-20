@@ -44,7 +44,7 @@ The diagram below describes the desired architecture of our solution:
   <img src="/assets/img/cqrs-net-aws-0.png" alt="">
 </p>
 
-# Il nostro modello di scrittura e DynamoDB
+# Our custom write model with DynamoDB
 
 Prerequisite of our solution, as shown in the diagram above, is the creation of a DynamoDB table and an Amazon Aurora database, as well as the development of the necessary AWS Lambda functions. We then start with the creation of the table. We then access the AWS console, and from there the DynamoDB service management page, and click on *Create Table*:
 
