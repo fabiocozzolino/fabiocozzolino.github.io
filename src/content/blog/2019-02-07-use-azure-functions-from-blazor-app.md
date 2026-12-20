@@ -15,23 +15,22 @@ Azure Functions is a great way to build serverless applications in really few mi
 # Just few steps
 To build your Azure Functions, you can just follow these steps:
 
-1. Go to the [Azure Portal](https://portal.azure.com) and login by using your credentials or create a new account
-2. Click on `New Resources` and then write `Function App`
-<p align="center">
-  <img src="/assets/img/new-function-app.png" alt="Function App">
-</p>
-3. Select the `Function App` item and then click on `Create` button
-<p align="center">
-  <img src="/assets/img/new-function-app-link.png" alt="Function App">
-</p>
-4. Now set your function name
-<p align="center">
-  <img src="/assets/img/new-function-name.png" alt="Function App">
-</p>
-5. Finally you'll find the new Azure Function in the relative section
-<p align="center">
-  <img src="/assets/img/functions-link.png" alt="Function App">
-</p>
+1. Go to the [Azure Portal](https://portal.azure.com) and log in using your credentials or create a new account.
+2. Click on `New Resources` and then search for `Function App`.
+
+   ![Function App in Azure resources](/assets/img/new-function-app.png)
+
+3. Select the `Function App` item and then click the `Create` button.
+
+   ![Create a Function App](/assets/img/new-function-app-link.png)
+
+4. Set your function name.
+
+   ![Function App name](/assets/img/new-function-name.png)
+
+5. Finally, find the new Azure Function in the corresponding section.
+
+   ![Function App in the resource list](/assets/img/functions-link.png)
 
 # Now it's time to write code
 In Azure Function App, you can click in `+` button to create a new HTTP function:
