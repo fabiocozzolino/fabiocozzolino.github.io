@@ -1,6 +1,5 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import matter from 'gray-matter';
 import yaml from 'js-yaml';
 
 const root = process.cwd();
@@ -23,6 +22,15 @@ const fallbackPermalink = (fileName) => `/${slugFromFile(fileName)}/`;
 
 const serialize = (data) => yaml.dump(data, { lineWidth: -1, noRefs: true, sortKeys: false }).trim();
 
+const parseFrontmatter = (source, filePath) => {
+  const match = source.match(/^---[ \t]*\r?\n([\s\S]*?)\r?\n---[ \t]*(?:\r?\n|$)/);
+  if (!match) throw new Error(`Missing YAML frontmatter: ${filePath}`);
+  return {
+    data: yaml.load(match[1]) || {},
+    content: source.slice(match[0].length),
+  };
+};
+
 await fs.mkdir(targetDir, { recursive: true });
 const entries = (await fs.readdir(sourceDir, { recursive: true }))
   .filter((entry) => /\.(md|markdown)$/i.test(entry))
@@ -35,7 +43,7 @@ for (const entry of entries) {
   const fileName = path.basename(entry);
   const sourcePath = path.join(sourceDir, entry);
   const source = await fs.readFile(sourcePath, 'utf8');
-  const parsed = matter(source);
+  const parsed = parseFrontmatter(source, sourcePath);
   const frontmatter = parsed.data;
   let permalink = normalizePermalink(frontmatter.permalink, fileName);
 
