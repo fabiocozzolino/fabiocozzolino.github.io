@@ -8,7 +8,18 @@ const hrefFor = (post: (typeof posts)[number]) => post.data.permalink ?? `/${pos
 const recent = posts.slice(0, 3);
 const revisited = posts.find((post) => post.data.permalink === '/keep-it-simple/');
 const dateLabel = (date: Date) => date.toLocaleDateString('en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' });
-const decision = posts.find((post) => post.data.permalink === '/CQRS-with-NET-and-AWS/');
+const highlights = [
+  {
+    permalink: '/CQRS-with-NET-and-AWS/',
+    label: 'Decision behind the note',
+    topic: 'CQRS',
+    headline: 'When is CQRS worth the complexity?',
+    summary: 'Separating reads and writes can help each scale independently. It also adds implementation and maintenance costs.',
+  },
+].flatMap((highlight) => {
+  const post = posts.find((entry) => entry.data.permalink === highlight.permalink);
+  return post ? [{ ...highlight, post }] : [];
+});
 ---
 <BaseLayout>
   <section class="precision-hero" aria-labelledby="home-title">
@@ -38,11 +49,21 @@ const decision = posts.find((post) => post.data.permalink === '/CQRS-with-NET-an
       <footer class="quote-credit">— <cite>Antoine de Saint-Exupéry</cite> · <a href="/keep-it-simple/">Keep It Simple!</a></footer>
     </blockquote>
   </section>
-  {decision && <section class="decision-panel" aria-labelledby="decision-title">
-    <p class="eyebrow">Decision behind the note</p>
-    <h2 id="decision-title">When is CQRS worth the complexity?</h2>
-    <p>Separating reads and writes can help each scale independently. It also adds implementation and maintenance costs.</p>
-    <a class="text-action" href={hrefFor(decision)}>Read the note <span aria-hidden="true">→</span></a>
+  {highlights.length > 0 && <section class="highlights-section" aria-labelledby="highlights-title">
+    <div class="section-heading"><h2 id="highlights-title">Highlight notes</h2></div>
+    <div class="highlight-list">
+      {highlights.map((highlight) => <article class="highlight-note">
+        <div class="highlight-copy">
+          <p class="eyebrow">{highlight.label}</p>
+          <h3>{highlight.headline}</h3>
+          <p class="highlight-summary">{highlight.summary}</p>
+        </div>
+        <div class="highlight-action">
+          <span class="highlight-tag">{highlight.topic}</span>
+          <a class="text-action" href={hrefFor(highlight.post)} aria-label={`Read the note: ${highlight.post.data.title}`}>Read the note <span aria-hidden="true">→</span></a>
+        </div>
+      </article>)}
+    </div>
   </section>}
   <section id="notes" class="notes-section" aria-labelledby="notes-title">
     <div class="section-heading"><h2 id="notes-title">Notes</h2><a class="text-action" href="/archive/">All notes <span aria-hidden="true">→</span></a></div>
