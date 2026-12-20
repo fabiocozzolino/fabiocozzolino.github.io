@@ -105,9 +105,7 @@ This is the final result:
 
 Amazing!
 
-**UPDATE 12.04.2016: some small refactoring to the custom horizontal ScrollView control
-  
-** 
+**UPDATE 12.04.2016: some small refactoring to the custom horizontal ScrollView control**
 
 ### Full code is available [here](https://github.com/fabiocozzolino/TitiusLabs.Xamarin/blob/master/TitiusLabs.Forms/Controls/TLScrollView.cs)
 

@@ -27,3 +27,5 @@ jobs:
         run: npm run migrate
       - name: Check and build
         run: npm run build
+      - name: Check legacy Markdown rendering
+        run: node --test scripts/markdown-rendering.test.mjs

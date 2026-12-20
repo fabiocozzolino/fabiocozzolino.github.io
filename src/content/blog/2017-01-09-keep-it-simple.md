@@ -15,7 +15,7 @@ permalink: /keep-it-simple/
   Thinking about this small sentence, I would like to share with you some small considerations applying it in software development.
 </p>
 
-### Simplicity is the most complex thing {.headline.hover-highlight.entry-title.js_entry-title}
+### Simplicity is the most complex thing
 
 <p class="headline hover-highlight entry-title js_entry-title">
   Think about software development. Many developers tend to create complex architectures, adding unnecessary patterns or over engineered code. Why they do that? Because they are trying to set the path for future changes that is gonna happen almost&#8230;never!
@@ -29,7 +29,7 @@ permalink: /keep-it-simple/
   So, in that case, abstraction it&#8217;s like to take &#8220;<strong>a sledgehammer to crack a nut</strong>&#8220;.
 </p>
 
-### Lets evolve your architecture {.headline.hover-highlight.entry-title.js_entry-title}
+### Lets evolve your architecture
 
 When your requirements are really not clear at first, write the most simpler code. If you need to read data from database, try to create a simple interface with direct read. This is not so bad at all. When you need to access to the database from another point or view, change your architecture by refactoring your code to create your data access layer.
 
