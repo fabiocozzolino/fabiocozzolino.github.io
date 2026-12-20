@@ -25,9 +25,22 @@ test('book challenge emphasis is rendered after the image', async () => {
 
 test('Azure steps remain a list with images and inline code', async () => {
   const html = await page('use-azure-functions-from-microsoft-blazor-app');
-  const list = html.match(/<ol[^>]*>[\s\S]*?<\/ol>/)?.[0];
+  const body = html.split('class="article-body"')[1];
+  assert.ok(body, 'Expected article body');
+  const list = body.match(/<ol[^>]*>[\s\S]*?<\/ol>/)?.[0];
   assert.ok(list, 'Expected an ordered list');
   assert.equal((list.match(/<li(?:\s|>)/g) || []).length, 5);
   assert.equal((list.match(/<img(?:\s|>)/g) || []).length, 4);
   assert.match(list, /<code>Function App<\/code>/);
+});
+
+test('article contents links point to rendered headings', async () => {
+  const html = await page('CQRS-with-NET-and-AWS');
+  const nav = html.match(/<nav aria-label="Article contents">([\s\S]*?)<\/nav>/)?.[1];
+  assert.ok(nav, 'Expected article contents');
+  const links = [...nav.matchAll(/href="#([^"]+)"/g)].map((match) => match[1]);
+  assert.ok(links.length > 0);
+  const body = html.split('class="article-body"')[1];
+  assert.ok(body);
+  for (const slug of links) assert.ok(body.includes(`id="${slug}"`), `Missing heading: ${slug}`);
 });
