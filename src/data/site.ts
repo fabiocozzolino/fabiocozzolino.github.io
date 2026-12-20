@@ -13,6 +13,7 @@ export const socialLinks = [
 ];
 
 export const speakingEngagements = [
+  { year: '2026', title: 'Migrate your Monolith to Microsoft Azure', event: 'Global Azure Puglia · Bari, 17 April', role: 'Speaker', href: 'https://azure-meetup-puglia.github.io/global-azure-puglia' },
   { year: '2022', title: 'Migrate your .NET monolith to AWS', event: '.NET on AWS Meetup', role: 'Organizer and speaker', href: 'https://www.eventbrite.it/e/biglietti-net-on-aws-meetup-410438742327' },
   { year: '2020', title: 'Speed up your .NET Core service with gRPC', event: 'DotNetSide Meetup', role: 'Organizer and speaker', href: 'https://www.eventbrite.it/e/90046889671' },
   { year: '2016', title: 'Cognitive Services: Artificial Intelligence in Mobile Apps', event: 'Cloud Computing Day', role: 'Keynote speaker', href: 'https://www.eventbrite.it/e/24742689049' },

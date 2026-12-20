@@ -5,9 +5,9 @@ const posts: CollectionEntry<'blog'>[] = await getCollection('blog', ({ data }) 
 posts.sort((a, b) => b.data.pubDatetime.valueOf() - a.data.pubDatetime.valueOf());
 const years = [...new Set(posts.map((post) => post.data.pubDatetime.getUTCFullYear()))];
 ---
-<BaseLayout title="Archive | Fabio Cozzolino" description="Browse the complete archive of notes by Fabio Cozzolino.">
+<BaseLayout title="Notes | Fabio Cozzolino" description="Browse the complete archive of notes by Fabio Cozzolino.">
   <section class="article shell archive-page">
-    <header class="article-header"><p class="eyebrow">Personal notebook</p><h1>Archive</h1></header>
+    <header class="article-header"><p class="eyebrow">Personal notebook</p><h1>Notes</h1></header>
     <label class="archive-search">Search notes
       <input id="archive-search" type="search" placeholder="Title or topic" />
     </label>
