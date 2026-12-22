@@ -44,3 +44,15 @@ test('article contents links point to rendered headings', async () => {
   assert.ok(body);
   for (const slug of links) assert.ok(body.includes(`id="${slug}"`), `Missing heading: ${slug}`);
 });
+
+test('article tags appear below the title and before the contents and body', async () => {
+  const html = await page('CQRS-with-NET-and-AWS');
+  const header = html.match(/<header class="article-header">([\s\S]*?)<\/header>/)?.[1];
+  assert.ok(header);
+  const title = header.indexOf('<h1>');
+  const tags = header.indexOf('class="article-tags"');
+  assert.ok(title >= 0 && tags > title);
+  assert.match(header, /<li>CQRS<\/li>/);
+  assert.ok(html.indexOf('class="article-sidebar"') > html.indexOf('class="article-header"'));
+  assert.ok(html.indexOf('class="article-body"') > html.indexOf('class="article-sidebar"'));
+});
