@@ -44,15 +44,29 @@ This is where I would look at the dependencies again. Which data belongs to each
 
 # Let the architecture evolve
 
-One approach we discussed at the meetup is the *Strangler Fig* pattern. We introduce a routing layer in front of the existing application. As we implement a capability in the new system, we direct the relevant requests to it. The rest of the application continues to work as before.
+At the meetup we discussed several ways to migrate an application. If we want to extract capabilities from the monolith, I would first look at how to prepare it for that change. A modular monolith gives us a head start. Its boundaries make it easier to see what can move together and what dependencies need to be untangled.
+
+In a codebase full of *spaghetti code*, those boundaries may be harder to find. Teams often make compromises to meet a deadline, and over time the shortcuts can become dependencies that are difficult to change. Refactoring around business capabilities can help us understand those dependencies before we move them across a network.
+
+We could rebuild the entire application and switch over once it is ready. That can mean a long period of work before we can deploy the replacement to production. Another option is to migrate one capability at a time. This incremental approach fits Lean thinking when it helps us deliver in smaller batches, gather feedback and adjust the next step based on what we learn.
+
+## The Strangler Fig pattern
+
+With the *Strangler Fig* pattern, we gradually replace parts of the existing application while it continues to serve requests. A routing layer sits in front of the monolith. As each capability becomes ready in the new system, we route its requests there and leave the remaining traffic on the monolith.
 
 <p>
   <img src="/assets/img/monolith-to-azure-strangler.svg" alt="Three stages of the Strangler Fig pattern: requests go to the monolith, then to either the monolith or a new service, and finally to the new services." />
 </p>
 
-For example, imagine an application with Customer, Order and Cart modules. We could start with the Cart capability if it has a clear boundary and a reason to change independently. We move its behavior and data ownership carefully, route its requests to the new service and check that the old path is no longer needed. Then we can decide whether the next module is worth extracting.
+The first domain we choose matters. A small, low-impact capability can help the team validate the deployment, routing and monitoring approach with limited exposure. A frequently used capability may offer more immediate value if we can improve its latency or scale it independently. Before choosing it, I would look at request volumes, response times, failure rates and dependencies. High traffic alone tells us little about where the bottleneck lies.
 
-The important part is to keep the application useful during the migration. We also need to watch the dependencies left behind. If the new Cart service still needs a coordinated release of Order and Customer for every change, we may have created a distributed monolith. We now have network calls and more deployment work, while the teams still have to move together.
+Imagine a healthcare application that manages patients and prescriptions. We might consider *prescription creation* as the first capability to extract. If production measurements show that this workflow is slow under peak load, and we can define a clear boundary around it, independent scaling may be worth exploring. If it depends heavily on shared data or tightly coupled workflows, a smaller capability may be a better first step.
+
+To introduce the routing layer, we could place an API gateway or reverse proxy in front of the existing endpoints. Initially it forwards requests to the monolith. Once the new prescription creation service is ready, we can route the relevant endpoint to it while other requests continue to reach the monolith. The gateway needs to preserve authentication and pass the context required for authorization. We also need to decide which system owns prescription writes and how existing records and downstream consumers will stay consistent.
+
+Before switching traffic, we should verify the new path with tests and monitoring, including audit records and duplicate submissions. A staged rollout can limit exposure, but routing back to the monolith is safe only if it can handle the data already written by the new service. Once the old path is no longer needed, we can remove it and evaluate the next capability.
+
+We should also watch the dependencies left behind. If the new service still needs a coordinated release of the monolith for every change, we may have created a distributed monolith. We now have network calls and more deployment work, while the teams still have to move together.
 
 # Rethink your organization
 
@@ -72,6 +86,7 @@ If we are starting with one small team, a modular monolith can be a very good ch
 
 - [Global Azure Puglia 2026](https://azure-meetup-puglia.github.io/global-azure-puglia) — the event where we presented this topic.
 - [Slides from the session](https://github.com/azure-meetup-puglia/eventi-meetup/blob/main/17-aprile-globalazure2026/Fabio_Cozzolino_Migrate%20your%20Monolith%20to%20Azure.pdf)
+- [Lean thinking in software development — Lean Enterprise Institute](https://www.lean.org/the-lean-post/articles/starting-points-for-different-value-streams/)
 - [Strangler Fig pattern — Azure Architecture Center](https://learn.microsoft.com/azure/architecture/patterns/strangler-fig)
 - [Use domain analysis to model microservices](https://learn.microsoft.com/azure/architecture/microservices/model/domain-analysis)
 - [Strangler Fig — Martin Fowler](https://martinfowler.com/bliki/StranglerFigApplication.html)
