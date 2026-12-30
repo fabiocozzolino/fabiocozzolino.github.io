@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="440" viewBox="0 0 900 440" role="img" aria-labelledby="title desc"><title id="title">Deployment boundaries and release cadence</title><desc id="desc">Two teams share one monolith release cadence, while independent services can be released at different cadences.</desc>
+<defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#83c9e6"/></marker></defs>
+<rect x="0" y="0" width="900" height="440" rx="0" fill="#111d29" stroke="#111d29"/>
+<text x="30" y="38" fill="#f3f5f5" font-family="Arial, sans-serif" font-size="21" font-weight="600" text-anchor="start">Deployment boundaries and release cadence</text>
+<path d="M445 68V398" stroke="#344556" stroke-width="2" fill="none"/>
+<text x="220" y="88" fill="#83c9e6" font-family="Arial, sans-serif" font-size="18" font-weight="600" text-anchor="middle">One deployment unit</text>
+<text x="665" y="88" fill="#f49a50" font-family="Arial, sans-serif" font-size="18" font-weight="600" text-anchor="middle">Independent deployments</text>
+<rect x="77" y="111" width="286" height="114" rx="10" fill="#172737" stroke="#83c9e6"/>
+<circle cx="198" cy="137" r="6" fill="#83c9e6"/><path d="M189 156v-3a9 9 0 0 1 18 0v3" fill="none" stroke="#83c9e6" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="220" cy="137" r="6" fill="#83c9e6"/><path d="M211 156v-3a9 9 0 0 1 18 0v3" fill="none" stroke="#83c9e6" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="242" cy="137" r="6" fill="#83c9e6"/><path d="M233 156v-3a9 9 0 0 1 18 0v3" fill="none" stroke="#83c9e6" stroke-width="2.5" stroke-linecap="round"/>
+<text x="220" y="194" fill="#f3f5f5" font-family="Arial, sans-serif" font-size="17" font-weight="400" text-anchor="middle">Teams A and B</text>
+<path d="M220 225V251" stroke="#83c9e6" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="77" y="257" width="286" height="70" rx="10" fill="#172737" stroke="#83c9e6"/>
+<text x="220" y="285" fill="#83c9e6" font-family="Arial, sans-serif" font-size="18" font-weight="600" text-anchor="middle">Modular monolith</text>
+<text x="220" y="310" fill="#b1bfcb" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="middle">Shared release</text>
+<rect x="473" y="111" width="190" height="114" rx="10" fill="#172737" stroke="#83c9e6"/>
+<circle cx="546" cy="137" r="6" fill="#83c9e6"/><path d="M537 156v-3a9 9 0 0 1 18 0v3" fill="none" stroke="#83c9e6" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="568" cy="137" r="6" fill="#83c9e6"/><path d="M559 156v-3a9 9 0 0 1 18 0v3" fill="none" stroke="#83c9e6" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="590" cy="137" r="6" fill="#83c9e6"/><path d="M581 156v-3a9 9 0 0 1 18 0v3" fill="none" stroke="#83c9e6" stroke-width="2.5" stroke-linecap="round"/>
+<text x="568" y="194" fill="#f3f5f5" font-family="Arial, sans-serif" font-size="17" font-weight="400" text-anchor="middle">Patient team</text>
+<path d="M568 225V251" stroke="#83c9e6" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="473" y="257" width="190" height="70" rx="10" fill="#172737" stroke="#83c9e6"/>
+<text x="568" y="285" fill="#83c9e6" font-family="Arial, sans-serif" font-size="18" font-weight="600" text-anchor="middle">Service</text>
+<text x="568" y="310" fill="#b1bfcb" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="middle">Own release</text>
+<rect x="675" y="111" width="190" height="114" rx="10" fill="#172737" stroke="#f49a50"/>
+<circle cx="748" cy="137" r="6" fill="#f49a50"/><path d="M739 156v-3a9 9 0 0 1 18 0v3" fill="none" stroke="#f49a50" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="770" cy="137" r="6" fill="#f49a50"/><path d="M761 156v-3a9 9 0 0 1 18 0v3" fill="none" stroke="#f49a50" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="792" cy="137" r="6" fill="#f49a50"/><path d="M783 156v-3a9 9 0 0 1 18 0v3" fill="none" stroke="#f49a50" stroke-width="2.5" stroke-linecap="round"/>
+<text x="770" y="194" fill="#f3f5f5" font-family="Arial, sans-serif" font-size="17" font-weight="400" text-anchor="middle">Core team</text>
+<path d="M770 225V251" stroke="#83c9e6" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<rect x="675" y="257" width="190" height="70" rx="10" fill="#172737" stroke="#f49a50"/>
+<text x="770" y="285" fill="#f49a50" font-family="Arial, sans-serif" font-size="18" font-weight="600" text-anchor="middle">Service</text>
+<text x="770" y="310" fill="#b1bfcb" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="middle">Own release</text>
+<path d="M89 368H351" stroke="#344556" stroke-width="2" fill="none"/>
+<path d="M97.0 345V365" stroke="#83c9e6" stroke-width="2" fill="none"/>
+<path d="M179.0 345V365" stroke="#83c9e6" stroke-width="2" fill="none"/>
+<path d="M261.0 345V365" stroke="#83c9e6" stroke-width="2" fill="none"/>
+<path d="M343.0 345V365" stroke="#83c9e6" stroke-width="2" fill="none"/>
+<path d="M485 368H651" stroke="#344556" stroke-width="2" fill="none"/>
+<path d="M493.0 345V365" stroke="#83c9e6" stroke-width="2" fill="none"/>
+<path d="M514.4285714285714 345V365" stroke="#83c9e6" stroke-width="2" fill="none"/>
+<path d="M535.8571428571429 345V365" stroke="#83c9e6" stroke-width="2" fill="none"/>
+<path d="M557.2857142857143 345V365" stroke="#83c9e6" stroke-width="2" fill="none"/>
+<path d="M578.7142857142857 345V365" stroke="#83c9e6" stroke-width="2" fill="none"/>
+<path d="M600.1428571428571 345V365" stroke="#83c9e6" stroke-width="2" fill="none"/>
+<path d="M621.5714285714286 345V365" stroke="#83c9e6" stroke-width="2" fill="none"/>
+<path d="M643.0 345V365" stroke="#83c9e6" stroke-width="2" fill="none"/>
+<path d="M687 368H853" stroke="#344556" stroke-width="2" fill="none"/>
+<path d="M695.0 345V365" stroke="#f49a50" stroke-width="2" fill="none"/>
+<path d="M770.0 345V365" stroke="#f49a50" stroke-width="2" fill="none"/>
+<path d="M845.0 345V365" stroke="#f49a50" stroke-width="2" fill="none"/>
+<text x="220" y="390" fill="#b1bfcb" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="middle">One shared cadence</text>
+<text x="568" y="390" fill="#b1bfcb" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="middle">Faster cadence</text>
+<text x="770" y="390" fill="#b1bfcb" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="middle">Slower cadence</text>
+<text x="450" y="425" fill="#b1bfcb" font-family="Arial, sans-serif" font-size="13" font-weight="400" text-anchor="middle">Each mark represents a release over the same period</text>
+</svg>

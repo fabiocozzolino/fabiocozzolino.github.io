@@ -76,3 +76,15 @@ test('Azure migration article renders the three architecture diagrams in context
   }
   assert.match(body, /Architecture and organization need to evolve together/);
 });
+
+test('organization section includes the deployment and release cadence diagram', async () => {
+  const html = await page('migrate-your-monolith-to-azure');
+  const body = html.split('class="article-body"')[1];
+  const section = body?.split('Rethink your organization')[1]?.split('Are microservices always the answer?')[0];
+  assert.ok(section);
+  assert.match(section, /monolith-to-azure-deployment-cadence\.svg/);
+  const svg = await readFile(path.join(dist, 'assets/img/monolith-to-azure-deployment-cadence.svg'), 'utf8');
+  assert.match(svg, /One shared cadence/);
+  assert.match(svg, /Faster cadence/);
+  assert.match(svg, /Slower cadence/);
+});
