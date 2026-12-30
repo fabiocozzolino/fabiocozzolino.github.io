@@ -78,6 +78,11 @@ We should also watch the dependencies left behind. If the new service still need
 
 Architecture and organization need to evolve together. I would start by looking at the deployment unit. What gets built, released and rolled back together today? If the whole application ships as one package and the teams share a release cadence, there may be no reason to split it into microservices. A modular monolith can preserve clear boundaries within that deployment.
 
+<figure class="architecture-diagram">
+  <img src="/assets/img/monolith-to-azure-deployment-cadence.svg" alt="Two teams share one monolith deployment and release cadence. A Patient team and a Core team each own a separate service, with faster and slower release cadences respectively." />
+  <figcaption>Teams can share a deployment unit or own independently released services. The marks show illustrative release frequencies over the same period.</figcaption>
+</figure>
+
 We should be careful about adopting microservices because they are fashionable or because we expect a general performance improvement. If performance is a concern, measure the bottleneck and check whether independent scaling would help. The deployment model gives us a practical way to assess whether a split would help teams deliver.
 
 During the talk we used the example of a Patient Team and a Core Team. If they work at different speeds and need to release on different schedules, we can consider giving each team ownership of an independently deployable capability. First, we need to check whether their contracts and data dependencies actually allow separate releases. If every change still requires a coordinated deployment, we should revisit those boundaries.
