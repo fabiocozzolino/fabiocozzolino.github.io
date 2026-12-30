@@ -25,6 +25,11 @@ The problem I would look for first is the *Big Ball of Mud*. Imagine a UI that r
 
 A good starting point is to identify the business capabilities inside the application and give them clear boundaries. Domain-driven design (DDD) gives us a way to discuss these boundaries through *bounded contexts*. Each context has its own model and a language that the people working in it can share. We can start with a modular monolith and keep a single deployment while we learn where those boundaries belong.
 
+<figure class="architecture-diagram">
+  <img src="/assets/img/monolith-to-azure-modular-monolith.svg" alt="Patient management modular monolith with six modules behind an API gateway, shared infrastructure, one database with separate schemas and a single deployment artifact." />
+  <figcaption>A modular monolith keeps the module contracts explicit within one deployment.</figcaption>
+</figure>
+
 # Why are we moving to the cloud?
 
 The answer will influence the migration plan. Perhaps we need to move quickly away from our current infrastructure. Perhaps one part of the application needs to scale more often, or we want to release changes to it independently. Availability, operating costs and the skills of the team matter too.
@@ -57,9 +62,10 @@ We could rebuild the entire application and switch over once it is ready. That c
 
 With the *Strangler Fig* pattern, we gradually replace parts of the existing application while it continues to serve requests. A routing layer sits in front of the monolith. As each capability becomes ready in the new system, we route its requests there and leave the remaining traffic on the monolith.
 
-<p>
-  <img src="/assets/img/monolith-to-azure-strangler.svg" alt="Three stages of the Strangler Fig pattern: requests go to the monolith, then to either the monolith or a new service, and finally to the new services." />
-</p>
+<figure class="architecture-diagram">
+  <img src="/assets/img/monolith-to-azure-strangler.svg" alt="Across six stages, new services replace parts of the monolith over time until the monolith is retired." />
+  <figcaption>New services take over capabilities incrementally as the monolith shrinks.</figcaption>
+</figure>
 
 The first domain we choose matters. A small, low-impact capability can help the team validate the deployment, routing and monitoring approach with limited exposure. A frequently used capability may offer more immediate value if we can improve its latency or scale it independently. Before choosing it, I would look at request volumes, response times, failure rates and dependencies. High traffic alone tells us little about where the bottleneck lies.
 
@@ -73,15 +79,24 @@ We should also watch the dependencies left behind. If the new service still need
 
 # Rethink your organization
 
-There is another side to this discussion. How many teams work on the application? Do they release at the same pace? Can they make a change without waiting for another team?
+Architecture and organization need to evolve together. I would start by looking at the deployment unit. What gets built, released and rolled back together today? If the whole application ships as one package and the teams share a release cadence, there may be no reason to split it into microservices. A modular monolith can preserve clear boundaries within that deployment.
 
-During the talk we used the example of a Patient Team and a Core Team. If the Patient Team needs to release more frequently, we should understand what prevents it from doing so. A clear module boundary may be enough at first. If the teams really need independent deployments, we can consider extracting the relevant capability and giving the team ownership of it.
+We should be careful about adopting microservices because they are fashionable or because we expect a general performance improvement. If performance is a concern, measure the bottleneck and check whether independent scaling would help. The deployment model gives us a practical way to assess whether a split would help teams deliver.
+
+During the talk we used the example of a Patient Team and a Core Team. If they work at different speeds and need to release on different schedules, we can consider giving each team ownership of an independently deployable capability. First, we need to check whether their contracts and data dependencies actually allow separate releases. If every change still requires a coordinated deployment, we should revisit those boundaries.
 
 This is connected to Conway’s law. The communication structure of an organization tends to be reflected in the systems it designs. The *Inverse Conway Maneuver* suggests looking at how teams communicate and adjusting those interactions to support the architecture we want. The useful question is how a change travels through the teams and the software today.
 
 # Are microservices always the answer?
 
 I would be careful here. Independent deployment and scaling can be valuable, but they come with costs. We have more services to operate, more contracts to maintain and more ways for a network failure to affect a request. We also need the people and tools to observe and support the system.
+
+The same patient management system could also be deployed as separate services. Each service owns its data and can be released independently, while the gateway and message bus support communication between capabilities.
+
+<figure class="architecture-diagram">
+  <img src="/assets/img/monolith-to-azure-microservices.svg" alt="Patient management microservices with an API gateway, service discovery, observability, separate service databases, an asynchronous message bus and container orchestration." />
+  <figcaption>Independent services introduce their own deployments, data ownership and operational dependencies.</figcaption>
+</figure>
 
 If we are starting with one small team, a modular monolith can be a very good choice. We can make the boundaries explicit, deliver features and learn from the domain. When a capability needs a different release cadence or scaling profile, we have a better basis for deciding whether to extract it.
 

@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 805" role="img" aria-labelledby="title desc">
+<title id="title">Patient Management System — modular monolith</title><desc id="desc">A single deployment contains six modules with public contracts, shared infrastructure and one database with a schema per module.</desc>
+<defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#b1bfcb"/></marker></defs>
+<rect x="1" y="1" width="918" height="803" rx="8" fill="#172737" stroke="#344556"/>
+<text x="460" y="32" font-family="Arial, sans-serif" font-size="22" font-weight="600" fill="#f3f5f5" text-anchor="middle">Patient Management System · modular monolith</text>
+<text x="460" y="55" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#b1bfcb" text-anchor="middle">Single process · single deployment · explicit module contracts</text>
+<rect x="172" y="73" width="725" height="664" rx="7" fill="none" stroke="#83c9e6" stroke-dasharray="7 5"/>
+<rect x="16" y="114" width="135" height="42" rx="7" fill="#192938" stroke="#344556"/>
+<text x="83.5" y="140" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#f3f5f5" text-anchor="middle">Clinician UI</text>
+<path d="M151 135H162V125H193" fill="none" stroke="#b1bfcb" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="16" y="175" width="135" height="42" rx="7" fill="#192938" stroke="#344556"/>
+<text x="83.5" y="201" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#f3f5f5" text-anchor="middle">Patient portal</text>
+<path d="M151 196H162V125H193" fill="none" stroke="#b1bfcb" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="16" y="236" width="135" height="42" rx="7" fill="#192938" stroke="#344556"/>
+<text x="83.5" y="262" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#f3f5f5" text-anchor="middle">External EHR</text>
+<path d="M151 257H162V125H193" fill="none" stroke="#b1bfcb" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="195" y="94" width="680" height="65" rx="7" fill="#203344" stroke="#83c9e6"/>
+<text x="535.0" y="118" font-family="Arial, sans-serif" font-size="18" font-weight="600" fill="#83c9e6" text-anchor="middle">API gateway / request router</text>
+<text x="535.0" y="140" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#f3f5f5" text-anchor="middle">Auth middleware · HL7 / FHIR adapter · rate limiting · routing</text>
+<text x="535" y="184" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#b1bfcb" text-anchor="middle">Bounded modules · communicate only via public interfaces</text>
+<rect x="195" y="199" width="220" height="128" rx="7" fill="#203344" stroke="#73d7bd"/>
+<text x="305.0" y="223" font-family="Arial, sans-serif" font-size="18" font-weight="600" fill="#73d7bd" text-anchor="middle">Identity</text>
+<text x="305.0" y="245" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#f3f5f5" text-anchor="middle">Clinicians · patients</text>
+<text x="305.0" y="264" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#f3f5f5" text-anchor="middle">Auth · roles · sessions</text>
+<rect x="207" y="290" width="196" height="25" rx="4" fill="#192938" stroke="#344556"/>
+<text x="305" y="307" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#73d7bd" text-anchor="middle">IIdentityService</text>
+<rect x="425" y="199" width="220" height="128" rx="7" fill="#203344" stroke="#73d7bd"/>
+<text x="535.0" y="223" font-family="Arial, sans-serif" font-size="18" font-weight="600" fill="#73d7bd" text-anchor="middle">Patients</text>
+<text x="535.0" y="245" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#f3f5f5" text-anchor="middle">Demographics · history</text>
+<text x="535.0" y="264" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#f3f5f5" text-anchor="middle">Appointments · records</text>
+<rect x="437" y="290" width="196" height="25" rx="4" fill="#192938" stroke="#344556"/>
+<text x="535" y="307" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#73d7bd" text-anchor="middle">IPatientService</text>
+<rect x="655" y="199" width="220" height="128" rx="7" fill="#203344" stroke="#73d7bd"/>
+<text x="765.0" y="223" font-family="Arial, sans-serif" font-size="18" font-weight="600" fill="#73d7bd" text-anchor="middle">Practice</text>
+<text x="765.0" y="245" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#f3f5f5" text-anchor="middle">Clinics · doctors</text>
+<text x="765.0" y="264" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#f3f5f5" text-anchor="middle">Schedules · rooms</text>
+<rect x="667" y="290" width="196" height="25" rx="4" fill="#192938" stroke="#344556"/>
+<text x="765" y="307" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#73d7bd" text-anchor="middle">IPracticeService</text>
+<rect x="195" y="344" width="220" height="128" rx="7" fill="#203344" stroke="#f49a50"/>
+<text x="305.0" y="368" font-family="Arial, sans-serif" font-size="18" font-weight="600" fill="#f49a50" text-anchor="middle">Reporting</text>
+<text x="305.0" y="390" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#f3f5f5" text-anchor="middle">Clinical analytics</text>
+<text x="305.0" y="409" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#f3f5f5" text-anchor="middle">KPIs · exports · audit</text>
+<rect x="207" y="435" width="196" height="25" rx="4" fill="#192938" stroke="#344556"/>
+<text x="305" y="452" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#f49a50" text-anchor="middle">IReportingService</text>
+<rect x="425" y="344" width="220" height="128" rx="7" fill="#203344" stroke="#b8abf6"/>
+<text x="535.0" y="368" font-family="Arial, sans-serif" font-size="18" font-weight="600" fill="#b8abf6" text-anchor="middle">Prescriptions</text>
+<text x="535.0" y="390" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#f3f5f5" text-anchor="middle">Drugs · dosage</text>
+<text x="535.0" y="409" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#f3f5f5" text-anchor="middle">Renewals · formulary</text>
+<rect x="437" y="435" width="196" height="25" rx="4" fill="#192938" stroke="#344556"/>
+<text x="535" y="452" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#b8abf6" text-anchor="middle">IPrescriptionService</text>
+<rect x="655" y="344" width="220" height="128" rx="7" fill="#203344" stroke="#f49a50"/>
+<text x="765.0" y="368" font-family="Arial, sans-serif" font-size="18" font-weight="600" fill="#f49a50" text-anchor="middle">Notifications</text>
+<text x="765.0" y="390" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#f3f5f5" text-anchor="middle">Reminders · alerts</text>
+<text x="765.0" y="409" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#f3f5f5" text-anchor="middle">SMS · email · push</text>
+<rect x="667" y="435" width="196" height="25" rx="4" fill="#192938" stroke="#344556"/>
+<text x="765" y="452" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#f49a50" text-anchor="middle">INotificationService</text>
+<path d="M415 263H425 M645 263H655" fill="none" stroke="#73d7bd" stroke-width="1.6" stroke-dasharray="4 3"/>
+<path d="M415 408H425 M645 408H655" fill="none" stroke="#73d7bd" stroke-width="1.6" stroke-dasharray="4 3"/>
+<path d="M305 472V500" fill="none" stroke="#b1bfcb" stroke-width="1.6"/>
+<path d="M535 472V500" fill="none" stroke="#b1bfcb" stroke-width="1.6"/>
+<path d="M765 472V500" fill="none" stroke="#b1bfcb" stroke-width="1.6"/>
+<rect x="195" y="501" width="680" height="65" rx="7" fill="#203344" stroke="#b1bfcb"/>
+<text x="535.0" y="525" font-family="Arial, sans-serif" font-size="18" font-weight="600" fill="#b1bfcb" text-anchor="middle">Shared infrastructure kernel</text>
+<text x="535.0" y="547" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#f3f5f5" text-anchor="middle">Logging · DI container · config · audit trail · GDPR / HIPAA concerns</text>
+<path d="M535 566V588" fill="none" stroke="#b1bfcb" stroke-width="1.6"/>
+<rect x="195" y="589" width="680" height="65" rx="7" fill="#203344" stroke="#b1bfcb"/>
+<text x="535.0" y="613" font-family="Arial, sans-serif" font-size="18" font-weight="600" fill="#b1bfcb" text-anchor="middle">Single database · schema per module</text>
+<text x="535.0" y="635" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#f3f5f5" text-anchor="middle">identity_* · patients_* · practice_* · reporting_* · rx_* · notif_*</text>
+<path d="M535 654V676" fill="none" stroke="#b1bfcb" stroke-width="1.6"/>
+<rect x="195" y="677" width="680" height="47" rx="7" fill="#203344" stroke="#83c9e6"/>
+<text x="535.0" y="701" font-family="Arial, sans-serif" font-size="18" font-weight="600" fill="#83c9e6" text-anchor="middle">Single deployment artifact · PMS.exe / PMS.jar / PMS container</text>
+<path d="M24 764H60" fill="none" stroke="#73d7bd" stroke-width="1.6" stroke-dasharray="4 3"/>
+<text x="70" y="769" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#b1bfcb" text-anchor="start">Public contract call</text>
+<path d="M267 764H303" fill="none" stroke="#b1bfcb" stroke-width="1.6"/>
+<text x="313" y="769" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#b1bfcb" text-anchor="start">Layer dependency</text>
+<text x="896" y="769" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#b1bfcb" text-anchor="end">Core clinical · operational · clinical workflow</text>
+</svg>
