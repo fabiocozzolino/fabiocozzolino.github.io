@@ -175,3 +175,7 @@ h3 { font-size: 1.3rem; margin: .5rem 0 0; letter-spacing: -.035em; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; }
 }
+
+.architecture-diagram { margin: 1.75rem 0; }
+.article-body .architecture-diagram img { margin: 0 auto; width: 100%; }
+.architecture-diagram figcaption { margin-top: .65rem; color: var(--muted); font-size: .85rem; line-height: 1.5; }

@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 795" role="img" aria-labelledby="title desc">
+<title id="title">Patient Management System — microservices</title><desc id="desc">Independently deployed services own their databases and communicate through synchronous APIs or an asynchronous message bus.</desc>
+<defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#b1bfcb"/></marker></defs>
+<rect x="1" y="1" width="918" height="793" rx="8" fill="#172737" stroke="#344556"/>
+<text x="460" y="32" font-family="Arial, sans-serif" font-size="22" font-weight="600" fill="#f3f5f5" text-anchor="middle">Patient Management System · microservices</text>
+<text x="460" y="55" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#b1bfcb" text-anchor="middle">Independent deployment · database per service</text>
+<rect x="18" y="91" width="132" height="39" rx="7" fill="#192938" stroke="#344556"/>
+<text x="84" y="116" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#f3f5f5" text-anchor="middle">Clinician UI</text>
+<path d="M150 110H162V132H178" fill="none" stroke="#b1bfcb" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="18" y="144" width="132" height="39" rx="7" fill="#192938" stroke="#344556"/>
+<text x="84" y="169" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#f3f5f5" text-anchor="middle">Patient portal</text>
+<path d="M150 163H162V132H178" fill="none" stroke="#b1bfcb" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="18" y="197" width="132" height="39" rx="7" fill="#192938" stroke="#344556"/>
+<text x="84" y="222" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#f3f5f5" text-anchor="middle">External EHR</text>
+<path d="M150 216H162V132H178" fill="none" stroke="#b1bfcb" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="180" y="105" width="300" height="75" rx="7" fill="#203344" stroke="#83c9e6"/>
+<text x="330.0" y="129" font-family="Arial, sans-serif" font-size="18" font-weight="600" fill="#83c9e6" text-anchor="middle">API gateway</text>
+<text x="330.0" y="151" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#f3f5f5" text-anchor="middle">Auth · HL7 / FHIR adapter</text>
+<text x="330.0" y="170" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#f3f5f5" text-anchor="middle">Rate limiting · routing</text>
+<rect x="510" y="105" width="185" height="75" rx="7" fill="#203344" stroke="#b1bfcb"/>
+<text x="602.5" y="129" font-family="Arial, sans-serif" font-size="18" font-weight="600" fill="#b1bfcb" text-anchor="middle">Service registry</text>
+<text x="602.5" y="151" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#f3f5f5" text-anchor="middle">Discovery · health checks</text>
+<rect x="715" y="105" width="187" height="75" rx="7" fill="#203344" stroke="#b1bfcb"/>
+<text x="808.5" y="129" font-family="Arial, sans-serif" font-size="18" font-weight="600" fill="#b1bfcb" text-anchor="middle">Observability</text>
+<text x="808.5" y="151" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#f3f5f5" text-anchor="middle">Tracing · metrics · logs</text>
+<path d="M480 143H509" fill="none" stroke="#b1bfcb" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arrow)"/>
+<path d="M695 143H714" fill="none" stroke="#b1bfcb" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arrow)"/>
+<text x="460" y="211" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#b1bfcb" text-anchor="middle">Synchronous REST / gRPC</text>
+<path d="M330 180V220H155V238 M330 220H460V238 M460 220H765V238" fill="none" stroke="#83c9e6" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="20" y="239" width="280" height="109" rx="7" fill="#203344" stroke="#73d7bd"/>
+<text x="160.0" y="263" font-family="Arial, sans-serif" font-size="18" font-weight="600" fill="#73d7bd" text-anchor="middle">Identity svc</text>
+<text x="160.0" y="285" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#f3f5f5" text-anchor="middle">Clinicians · patients</text>
+<text x="160.0" y="304" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#f3f5f5" text-anchor="middle">Auth · roles · tokens</text>
+<text x="160" y="332" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#73d7bd" text-anchor="middle">:8001 · own DB</text>
+<path d="M160 348V364" fill="none" stroke="#b1bfcb" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="66" y="366" width="188" height="35" rx="7" fill="#192938" stroke="#344556"/>
+<text x="160" y="389" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#f3f5f5" text-anchor="middle">identity_db</text>
+<path d="M160 401V427" fill="none" stroke="#b8abf6" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+<rect x="320" y="239" width="280" height="109" rx="7" fill="#203344" stroke="#73d7bd"/>
+<text x="460.0" y="263" font-family="Arial, sans-serif" font-size="18" font-weight="600" fill="#73d7bd" text-anchor="middle">Patients svc</text>
+<text x="460.0" y="285" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#f3f5f5" text-anchor="middle">Demographics · history</text>
+<text x="460.0" y="304" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#f3f5f5" text-anchor="middle">Appointments · records</text>
+<text x="460" y="332" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#73d7bd" text-anchor="middle">:8002 · own DB</text>
+<path d="M460 348V364" fill="none" stroke="#b1bfcb" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="366" y="366" width="188" height="35" rx="7" fill="#192938" stroke="#344556"/>
+<text x="460" y="389" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#f3f5f5" text-anchor="middle">patients_db</text>
+<path d="M460 401V427" fill="none" stroke="#b8abf6" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+<rect x="620" y="239" width="280" height="109" rx="7" fill="#203344" stroke="#73d7bd"/>
+<text x="760.0" y="263" font-family="Arial, sans-serif" font-size="18" font-weight="600" fill="#73d7bd" text-anchor="middle">Practice svc</text>
+<text x="760.0" y="285" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#f3f5f5" text-anchor="middle">Clinics · doctors</text>
+<text x="760.0" y="304" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#f3f5f5" text-anchor="middle">Schedules · rooms</text>
+<text x="760" y="332" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#73d7bd" text-anchor="middle">:8003 · own DB</text>
+<path d="M760 348V364" fill="none" stroke="#b1bfcb" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="666" y="366" width="188" height="35" rx="7" fill="#192938" stroke="#344556"/>
+<text x="760" y="389" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#f3f5f5" text-anchor="middle">practice_db</text>
+<path d="M760 401V427" fill="none" stroke="#b8abf6" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+<rect x="20" y="429" width="880" height="63" rx="7" fill="#292c45" stroke="#b8abf6"/>
+<text x="460" y="453" font-family="Arial, sans-serif" font-size="18" font-weight="600" fill="#b8abf6" text-anchor="middle">Async message bus</text>
+<text x="460" y="478" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#f3f5f5" text-anchor="middle">patient.registered · appointment.booked · prescription.issued · report.requested · notification.send</text>
+<path d="M127 492V515" fill="none" stroke="#b8abf6" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+<rect x="20" y="517" width="210" height="112" rx="7" fill="#203344" stroke="#f49a50"/>
+<text x="125.0" y="541" font-family="Arial, sans-serif" font-size="18" font-weight="600" fill="#f49a50" text-anchor="middle">Reporting svc</text>
+<text x="125.0" y="563" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#f3f5f5" text-anchor="middle">Clinical analytics</text>
+<text x="125.0" y="582" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#f3f5f5" text-anchor="middle">KPIs · exports · audit</text>
+<text x="125" y="610" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#f49a50" text-anchor="middle">:8004 · own DB</text>
+<path d="M125 629V646" fill="none" stroke="#b1bfcb" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="42" y="648" width="166" height="35" rx="7" fill="#192938" stroke="#344556"/>
+<text x="125" y="671" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#f3f5f5" text-anchor="middle">reporting_db</text>
+<path d="M349 492V515" fill="none" stroke="#b8abf6" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+<rect x="242" y="517" width="210" height="112" rx="7" fill="#203344" stroke="#b8abf6"/>
+<text x="347.0" y="541" font-family="Arial, sans-serif" font-size="18" font-weight="600" fill="#b8abf6" text-anchor="middle">Prescriptions svc</text>
+<text x="347.0" y="563" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#f3f5f5" text-anchor="middle">Drugs · dosage</text>
+<text x="347.0" y="582" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#f3f5f5" text-anchor="middle">Renewals · formulary</text>
+<text x="347" y="610" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#b8abf6" text-anchor="middle">:8005 · own DB</text>
+<path d="M347 629V646" fill="none" stroke="#b1bfcb" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="264" y="648" width="166" height="35" rx="7" fill="#192938" stroke="#344556"/>
+<text x="347" y="671" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#f3f5f5" text-anchor="middle">rx_db</text>
+<path d="M571 492V515" fill="none" stroke="#b8abf6" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+<rect x="464" y="517" width="210" height="112" rx="7" fill="#203344" stroke="#f49a50"/>
+<text x="569.0" y="541" font-family="Arial, sans-serif" font-size="18" font-weight="600" fill="#f49a50" text-anchor="middle">Notifications svc</text>
+<text x="569.0" y="563" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#f3f5f5" text-anchor="middle">Reminders · alerts</text>
+<text x="569.0" y="582" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#f3f5f5" text-anchor="middle">SMS · email · push</text>
+<text x="569" y="610" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#f49a50" text-anchor="middle">:8006 · own DB</text>
+<path d="M569 629V646" fill="none" stroke="#b1bfcb" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="486" y="648" width="166" height="35" rx="7" fill="#192938" stroke="#344556"/>
+<text x="569" y="671" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#f3f5f5" text-anchor="middle">notif_db</text>
+<path d="M793 492V515" fill="none" stroke="#b8abf6" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+<rect x="686" y="517" width="210" height="112" rx="7" fill="#203344" stroke="#b1bfcb"/>
+<text x="791.0" y="541" font-family="Arial, sans-serif" font-size="18" font-weight="600" fill="#b1bfcb" text-anchor="middle">Ext. integrations</text>
+<text x="791.0" y="563" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#f3f5f5" text-anchor="middle">Lab systems · PACS</text>
+<text x="791.0" y="582" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#f3f5f5" text-anchor="middle">Pharmacy · insurance</text>
+<text x="791" y="610" font-family="Arial, sans-serif" font-size="13" font-weight="400" fill="#b1bfcb" text-anchor="middle">3rd-party APIs</text>
+<rect x="20" y="700" width="880" height="43" rx="7" fill="none" stroke="#b1bfcb" stroke-dasharray="5 4"/>
+<text x="460" y="727" font-family="Arial, sans-serif" font-size="16" font-weight="400" fill="#b1bfcb" text-anchor="middle">Container orchestration · independent deploy, scale and rollback per service</text>
+<path d="M23 769H55" fill="none" stroke="#83c9e6" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="65" y="774" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#b1bfcb" text-anchor="start">Sync API</text>
+<path d="M180 769H212" fill="none" stroke="#b8abf6" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+<text x="222" y="774" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#b1bfcb" text-anchor="start">Async event</text>
+<path d="M365 769H397" fill="none" stroke="#b1bfcb" stroke-width="1.6" stroke-dasharray="4 3"/>
+<text x="407" y="774" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#b1bfcb" text-anchor="start">Discovery / telemetry</text>
+</svg>

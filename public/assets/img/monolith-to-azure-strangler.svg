@@ -1,21 +1,74 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 260" role="img" aria-labelledby="title desc">
-  <title id="title">Strangler Fig migration</title>
-  <desc id="desc">Three stages show a monolith, a routing layer sharing traffic with a new service, and new services replacing the monolith.</desc>
-  <defs>
-    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#6ba6c1"/></marker>
-  </defs>
-  <rect x="1" y="1" width="758" height="258" rx="8" fill="#172737" stroke="#344556"/>
-  <g font-family="Arial,sans-serif" fill="#f3f5f5" font-size="15" text-anchor="middle">
-    <g fill="#b1bfcb" font-size="13"><text x="128" y="29">01 · Existing application</text><text x="380" y="29">02 · Extract a capability</text><text x="632" y="29">03 · Replace old paths</text></g>
-    <g stroke="#344556"><path d="M253 18V240"/><path d="M505 18V240"/></g>
-    <g fill="#203647" stroke="#83c9e6"><rect x="67" y="53" width="122" height="34" rx="4"/><rect x="319" y="53" width="122" height="34" rx="4"/><rect x="571" y="53" width="122" height="34" rx="4"/></g>
-    <text x="128" y="75">Clients</text><text x="380" y="75">Clients</text><text x="632" y="75">Clients</text>
-    <g stroke="#6ba6c1" stroke-width="2" fill="none" marker-end="url(#arrow)"><path d="M128 87V155"/><path d="M380 87V109"/><path d="M368 142L326 173"/><path d="M392 142L434 173"/><path d="M632 87V127L588 173"/><path d="M632 127L676 173"/></g>
-    <rect x="54" y="159" width="148" height="52" rx="4" fill="#203647" stroke="#83c9e6"/>
-    <text x="128" y="190">Monolith</text>
-    <rect x="321" y="111" width="118" height="32" rx="4" fill="#352a25" stroke="#f49a50"/>
-    <text x="380" y="132" fill="#f49a50">Routing</text>
-    <g fill="#203647" stroke="#83c9e6"><rect x="263" y="177" width="117" height="42" rx="4"/><rect x="389" y="177" width="111" height="42" rx="4"/><rect x="528" y="177" width="112" height="42" rx="4"/><rect x="645" y="177" width="108" height="42" rx="4"/></g>
-    <text x="321" y="203" font-size="13">Monolith</text><text x="444" y="203" font-size="13">New service</text><text x="584" y="203" font-size="13">Service A</text><text x="699" y="203" font-size="13">Service B</text>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 650" role="img" aria-labelledby="title desc">
+<title id="title">Strangler Fig — incremental replacement</title><desc id="desc">Over time, new services replace parts of the monolith. Previously introduced services remain while the monolith shrinks and eventually disappears.</desc>
+<defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#b1bfcb"/></marker></defs>
+<rect x="1" y="1" width="1198" height="648" rx="8" fill="#172737" stroke="#344556"/>
+<text x="600" y="34" font-family="Arial, sans-serif" font-size="23" font-weight="600" fill="#f3f5f5" text-anchor="middle">Strangler Fig · incremental replacement</text>
+<text x="600" y="57" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#b1bfcb" text-anchor="middle">New capabilities are introduced over time</text>
+<text x="111" y="88" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#b1bfcb" text-anchor="middle">01</text>
+<rect x="25" y="532" width="172" height="102" rx="7" fill="#3a2c25" stroke="#f49a50"/>
+<text x="111" y="590" font-family="Arial, sans-serif" font-size="17" font-weight="600" fill="#f49a50" text-anchor="middle">Monolith</text>
+<text x="306" y="88" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#b1bfcb" text-anchor="middle">02</text>
+<rect x="220" y="448" width="172" height="36" rx="7" fill="#3a2c25" stroke="#f49a50"/>
+<text x="306" y="471" font-family="Arial, sans-serif" font-size="15" font-weight="600" fill="#f49a50" text-anchor="middle">Service</text>
+<rect x="220" y="403" width="172" height="36" rx="7" fill="#203b36" stroke="#73d7bd"/>
+<text x="306" y="426" font-family="Arial, sans-serif" font-size="15" font-weight="600" fill="#73d7bd" text-anchor="middle">New service</text>
+<rect x="220" y="532" width="172" height="93" rx="7" fill="#3a2c25" stroke="#f49a50"/>
+<text x="306" y="583.5" font-family="Arial, sans-serif" font-size="16" font-weight="600" fill="#f49a50" text-anchor="middle">Monolith</text>
+<text x="501" y="88" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#b1bfcb" text-anchor="middle">03</text>
+<rect x="415" y="448" width="172" height="36" rx="7" fill="#3a2c25" stroke="#f49a50"/>
+<text x="501" y="471" font-family="Arial, sans-serif" font-size="15" font-weight="600" fill="#f49a50" text-anchor="middle">Service</text>
+<rect x="415" y="403" width="172" height="36" rx="7" fill="#3a2c25" stroke="#f49a50"/>
+<text x="501" y="426" font-family="Arial, sans-serif" font-size="15" font-weight="600" fill="#f49a50" text-anchor="middle">Service</text>
+<rect x="415" y="358" width="172" height="36" rx="7" fill="#203b36" stroke="#73d7bd"/>
+<text x="501" y="381" font-family="Arial, sans-serif" font-size="15" font-weight="600" fill="#73d7bd" text-anchor="middle">New service</text>
+<rect x="415" y="532" width="172" height="76" rx="7" fill="#3a2c25" stroke="#f49a50"/>
+<text x="501" y="575.0" font-family="Arial, sans-serif" font-size="16" font-weight="600" fill="#f49a50" text-anchor="middle">Monolith</text>
+<text x="696" y="88" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#b1bfcb" text-anchor="middle">04</text>
+<rect x="610" y="448" width="172" height="36" rx="7" fill="#3a2c25" stroke="#f49a50"/>
+<text x="696" y="471" font-family="Arial, sans-serif" font-size="15" font-weight="600" fill="#f49a50" text-anchor="middle">Service</text>
+<rect x="610" y="403" width="172" height="36" rx="7" fill="#3a2c25" stroke="#f49a50"/>
+<text x="696" y="426" font-family="Arial, sans-serif" font-size="15" font-weight="600" fill="#f49a50" text-anchor="middle">Service</text>
+<rect x="610" y="358" width="172" height="36" rx="7" fill="#3a2c25" stroke="#f49a50"/>
+<text x="696" y="381" font-family="Arial, sans-serif" font-size="15" font-weight="600" fill="#f49a50" text-anchor="middle">Service</text>
+<rect x="610" y="313" width="172" height="36" rx="7" fill="#203b36" stroke="#73d7bd"/>
+<text x="696" y="336" font-family="Arial, sans-serif" font-size="15" font-weight="600" fill="#73d7bd" text-anchor="middle">New service</text>
+<rect x="610" y="268" width="172" height="36" rx="7" fill="#203b36" stroke="#73d7bd"/>
+<text x="696" y="291" font-family="Arial, sans-serif" font-size="15" font-weight="600" fill="#73d7bd" text-anchor="middle">New service</text>
+<rect x="610" y="532" width="172" height="59" rx="7" fill="#3a2c25" stroke="#f49a50"/>
+<text x="696" y="566.5" font-family="Arial, sans-serif" font-size="16" font-weight="600" fill="#f49a50" text-anchor="middle">Monolith</text>
+<text x="891" y="88" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#b1bfcb" text-anchor="middle">05</text>
+<rect x="805" y="448" width="172" height="36" rx="7" fill="#3a2c25" stroke="#f49a50"/>
+<text x="891" y="471" font-family="Arial, sans-serif" font-size="15" font-weight="600" fill="#f49a50" text-anchor="middle">Service</text>
+<rect x="805" y="403" width="172" height="36" rx="7" fill="#3a2c25" stroke="#f49a50"/>
+<text x="891" y="426" font-family="Arial, sans-serif" font-size="15" font-weight="600" fill="#f49a50" text-anchor="middle">Service</text>
+<rect x="805" y="358" width="172" height="36" rx="7" fill="#3a2c25" stroke="#f49a50"/>
+<text x="891" y="381" font-family="Arial, sans-serif" font-size="15" font-weight="600" fill="#f49a50" text-anchor="middle">Service</text>
+<rect x="805" y="313" width="172" height="36" rx="7" fill="#3a2c25" stroke="#f49a50"/>
+<text x="891" y="336" font-family="Arial, sans-serif" font-size="15" font-weight="600" fill="#f49a50" text-anchor="middle">Service</text>
+<rect x="805" y="268" width="172" height="36" rx="7" fill="#203b36" stroke="#73d7bd"/>
+<text x="891" y="291" font-family="Arial, sans-serif" font-size="15" font-weight="600" fill="#73d7bd" text-anchor="middle">New service</text>
+<rect x="805" y="223" width="172" height="36" rx="7" fill="#203b36" stroke="#73d7bd"/>
+<text x="891" y="246" font-family="Arial, sans-serif" font-size="15" font-weight="600" fill="#73d7bd" text-anchor="middle">New service</text>
+<rect x="805" y="532" width="172" height="42" rx="7" fill="#3a2c25" stroke="#f49a50"/>
+<text x="891" y="558.0" font-family="Arial, sans-serif" font-size="16" font-weight="600" fill="#f49a50" text-anchor="middle">Monolith</text>
+<text x="1086" y="88" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#b1bfcb" text-anchor="middle">06</text>
+<rect x="1000" y="448" width="172" height="36" rx="7" fill="#3a2c25" stroke="#f49a50"/>
+<text x="1086" y="471" font-family="Arial, sans-serif" font-size="15" font-weight="600" fill="#f49a50" text-anchor="middle">Service</text>
+<rect x="1000" y="403" width="172" height="36" rx="7" fill="#3a2c25" stroke="#f49a50"/>
+<text x="1086" y="426" font-family="Arial, sans-serif" font-size="15" font-weight="600" fill="#f49a50" text-anchor="middle">Service</text>
+<rect x="1000" y="358" width="172" height="36" rx="7" fill="#3a2c25" stroke="#f49a50"/>
+<text x="1086" y="381" font-family="Arial, sans-serif" font-size="15" font-weight="600" fill="#f49a50" text-anchor="middle">Service</text>
+<rect x="1000" y="313" width="172" height="36" rx="7" fill="#3a2c25" stroke="#f49a50"/>
+<text x="1086" y="336" font-family="Arial, sans-serif" font-size="15" font-weight="600" fill="#f49a50" text-anchor="middle">Service</text>
+<rect x="1000" y="268" width="172" height="36" rx="7" fill="#3a2c25" stroke="#f49a50"/>
+<text x="1086" y="291" font-family="Arial, sans-serif" font-size="15" font-weight="600" fill="#f49a50" text-anchor="middle">Service</text>
+<rect x="1000" y="223" width="172" height="36" rx="7" fill="#203b36" stroke="#73d7bd"/>
+<text x="1086" y="246" font-family="Arial, sans-serif" font-size="15" font-weight="600" fill="#73d7bd" text-anchor="middle">New service</text>
+<rect x="1000" y="178" width="172" height="36" rx="7" fill="#203b36" stroke="#73d7bd"/>
+<text x="1086" y="201" font-family="Arial, sans-serif" font-size="15" font-weight="600" fill="#73d7bd" text-anchor="middle">New service</text>
+<rect x="1000" y="133" width="172" height="36" rx="7" fill="#203b36" stroke="#73d7bd"/>
+<text x="1086" y="156" font-family="Arial, sans-serif" font-size="15" font-weight="600" fill="#73d7bd" text-anchor="middle">New service</text>
+<text x="1086" y="557" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#b1bfcb" text-anchor="middle">Monolith retired</text>
+<path d="M25 507H1170" fill="none" stroke="#83c9e6" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="600" y="638" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#83c9e6" text-anchor="middle">Time →</text>
 </svg>

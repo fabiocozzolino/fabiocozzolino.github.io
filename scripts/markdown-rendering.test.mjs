@@ -56,3 +56,23 @@ test('article tags appear below the title and before the contents and body', asy
   assert.ok(html.indexOf('class="article-sidebar"') > html.indexOf('class="article-header"'));
   assert.ok(html.indexOf('class="article-body"') > html.indexOf('class="article-sidebar"'));
 });
+
+test('Azure migration article renders the three architecture diagrams in context', async () => {
+  const html = await page('migrate-your-monolith-to-azure');
+  const body = html.split('class="article-body"')[1];
+  assert.ok(body);
+  const diagrams = [
+    ['monolith-to-azure-modular-monolith.svg', 'What is a monolith?'],
+    ['monolith-to-azure-strangler.svg', 'The Strangler Fig pattern'],
+    ['monolith-to-azure-microservices.svg', 'Are microservices always the answer?'],
+  ];
+  let previous = -1;
+  for (const [file, heading] of diagrams) {
+    const position = body.indexOf(file);
+    assert.ok(position > body.indexOf(heading), `Missing diagram after ${heading}`);
+    assert.ok(position > previous, `Unexpected diagram order: ${file}`);
+    assert.match(await readFile(path.join(dist, 'assets/img', file), 'utf8'), /<svg[\s>]/);
+    previous = position;
+  }
+  assert.match(body, /Architecture and organization need to evolve together/);
+});
