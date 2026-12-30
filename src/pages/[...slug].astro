@@ -1,6 +1,7 @@
 ---
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import ArticleComments from '../components/ArticleComments.astro';
 
 export async function getStaticPaths() {
   const posts = await getCollection('blog', ({ data }) => !data.draft);
@@ -39,6 +40,7 @@ const firstDepth = Math.min(...toc.map((heading) => heading.depth));
       </details>
     </aside>}
     <div class="article-body"><Content /></div>
+    <ArticleComments />
   </article>
 </BaseLayout>
 

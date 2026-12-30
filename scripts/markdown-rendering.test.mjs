@@ -88,3 +88,16 @@ test('organization section includes the deployment and release cadence diagram',
   assert.match(svg, /Faster cadence/);
   assert.match(svg, /Slower cadence/);
 });
+
+test('articles include an opt-in giscus discussion after the article body', async () => {
+  const html = await page('migrate-your-monolith-to-azure');
+  const body = html.indexOf('class="article-body"');
+  const comments = html.indexOf('class="article-comments"');
+  assert.ok(body >= 0 && comments > body);
+  const section = html.slice(comments, html.indexOf('</section>', comments));
+  assert.match(section, /data-repo="fabiocozzolino\/fabiocozzolino.github.io"/);
+  assert.match(section, /data-category="Announcements"/);
+  assert.match(section, /<button[^>]*>Load comments<\/button>/);
+  assert.match(section, /https:\/\/github.com\/fabiocozzolino\/fabiocozzolino.github.io\/discussions/);
+  assert.doesNotMatch(html, /<script[^>]+src="https:\/\/giscus.app\/client.js"/);
+});
