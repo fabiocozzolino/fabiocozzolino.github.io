@@ -118,3 +118,7 @@ If we are starting with one small team, a modular monolith can be a very good ch
 - *Architecture for Flow*, Susanne Kaiser
 
 Enjoy!
+
+---
+
+**About this post:** This article is based on the session Mauro de Palma and I delivered at Global Azure Puglia. I drafted the concepts and diagrams myself and used an AI assistant as an editor to polish the English text.
