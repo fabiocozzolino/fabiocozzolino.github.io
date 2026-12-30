@@ -112,3 +112,11 @@ exclude:
   - package-lock.json
   - astro.config.mjs
   - tsconfig.json
+  - AGENTS.md
+  - AGENTS.local.md
+  - CLAUDE.md
+  - GEMINI.md
+  - SKILL.md
+  - "*.prompt.md"
+  - "*.instructions.md"
+  - "*.agent.md"
