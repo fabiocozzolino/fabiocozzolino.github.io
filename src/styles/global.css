@@ -186,3 +186,10 @@ h3 { font-size: 1.3rem; margin: .5rem 0 0; letter-spacing: -.035em; }
 .architecture-diagram { margin: 1.75rem 0; }
 .article-body .architecture-diagram img { margin: 0 auto; width: 100%; }
 .architecture-diagram figcaption { margin-top: .65rem; color: var(--muted); font-size: .85rem; line-height: 1.5; }
+.youtube-embed { margin: 1.75rem 0; }
+.youtube-placeholder, .youtube-embed iframe { width: 100%; aspect-ratio: 16 / 9; border: 1px solid var(--line); background: var(--panel); }
+.youtube-placeholder { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 1rem; text-align: center; color: var(--muted); }
+.youtube-placeholder button { font: inherit; color: var(--fg); background: var(--surface); border: 1px solid var(--line); padding: .55rem .9rem; cursor: pointer; }
+.youtube-placeholder button:hover { border-color: var(--blue); }
+.youtube-embed iframe { display: block; }
+.youtube-embed figcaption { margin-top: .5rem; color: var(--muted); font-size: .85rem; }

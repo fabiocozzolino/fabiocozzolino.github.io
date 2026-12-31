@@ -39,5 +39,27 @@ const { title = "Fabio Cozzolino — Personal notebook",
     setupImageLightbox();
     document.addEventListener('astro:page-load', setupImageLightbox);
   </script>
+  <script>
+    const setupYouTubeEmbeds = () => {
+      document.querySelectorAll<HTMLButtonElement>('[data-youtube-id]').forEach((button) => {
+        if (button.dataset.ready) return;
+        button.dataset.ready = 'true';
+        button.addEventListener('click', () => {
+          const id = button.dataset.youtubeId;
+          if (!id || !/^[A-Za-z0-9_-]{11}$/.test(id)) return;
+          const frame = document.createElement('iframe');
+          frame.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1`;
+          frame.title = button.dataset.videoTitle || 'YouTube video';
+          frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+          frame.allowFullscreen = true;
+          frame.referrerPolicy = 'strict-origin-when-cross-origin';
+          button.closest('.youtube-placeholder')?.replaceWith(frame);
+          frame.focus();
+        });
+      });
+    };
+    setupYouTubeEmbeds();
+    document.addEventListener('astro:page-load', setupYouTubeEmbeds);
+  </script>
 </body>
 </html>

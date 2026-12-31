@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
+import { runInNewContext } from 'node:vm';
 
 const dist = process.env.SITE_DIST || 'dist';
 const page = (slug) => readFile(path.join(dist, slug, 'index.html'), 'utf8');
@@ -100,4 +101,42 @@ test('articles include an opt-in giscus discussion after the article body', asyn
   assert.match(section, /<button[^>]*>Load comments<\/button>/);
   assert.match(section, /https:\/\/github.com\/fabiocozzolino\/fabiocozzolino.github.io\/discussions/);
   assert.doesNotMatch(html, /<script[^>]+src="https:\/\/giscus.app\/client.js"/);
+});
+
+test('YouTube is loaded only on request and the privacy policy is linked', async () => {
+  const article = await page('post-of-the-year-2023');
+  assert.match(article, /data-youtube-id="aYWEvBgjtnM"/);
+  assert.match(article, /Load YouTube video/);
+  assert.doesNotMatch(article, /<iframe[^>]+(?:youtube|youtu\.be)/i);
+  assert.match(article, /href="\/privacy\/"/);
+  const policy = await page('privacy');
+  assert.match(policy, /Privacy Policy/);
+  for (const service of ['GitHub Pages', 'giscus', 'YouTube']) assert.ok(policy.includes(service));
+  assert.match(policy, /href="https:\/\/www.garanteprivacy.it\//);
+});
+
+test('the YouTube player is created only after the load button is clicked', async () => {
+  const html = await page('post-of-the-year-2023');
+  const scripts = [...html.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g)];
+  const script = scripts.find((match) => match[1].includes('youtube-nocookie.com/embed/'))?.[1];
+  assert.ok(script, 'Expected the bundled YouTube loader');
+  let click, created = 0, replacement, focused = false;
+  const button = {
+    dataset: { youtubeId: 'aYWEvBgjtnM', videoTitle: 'Example' },
+    addEventListener: (event, handler) => { if (event === 'click') click = handler; },
+    closest: () => ({ replaceWith: (frame) => { replacement = frame; } }),
+  };
+  const document = {
+    querySelectorAll: () => [button],
+    addEventListener: () => {},
+    createElement: (tag) => { assert.equal(tag, 'iframe'); created++; return { focus: () => { focused = true; } }; },
+  };
+  runInNewContext(script, { document });
+  assert.equal(created, 0);
+  assert.ok(click);
+  click();
+  assert.equal(created, 1);
+  assert.equal(replacement.src, 'https://www.youtube-nocookie.com/embed/aYWEvBgjtnM?autoplay=1');
+  assert.equal(replacement.title, 'Example');
+  assert.ok(focused);
 });
