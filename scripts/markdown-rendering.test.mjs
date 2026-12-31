@@ -84,7 +84,12 @@ test('organization section includes the deployment and release cadence diagram',
   const section = body?.split('Rethink your organization')[1]?.split('Are microservices always the answer?')[0];
   assert.ok(section);
   assert.match(section, /monolith-to-azure-deployment-cadence\.svg/);
+  assert.match(section, /Prescription team/);
+  assert.doesNotMatch(section, /Patient team/i);
   const svg = await readFile(path.join(dist, 'assets/img/monolith-to-azure-deployment-cadence.svg'), 'utf8');
+  assert.match(svg, /Prescription team/);
+  assert.match(svg, /Prescription service/);
+  assert.doesNotMatch(svg, /Patient team/i);
   assert.match(svg, /One shared cadence/);
   assert.match(svg, /Faster cadence/);
   assert.match(svg, /Slower cadence/);

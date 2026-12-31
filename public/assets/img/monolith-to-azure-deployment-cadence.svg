@@ -18,10 +18,10 @@
 <circle cx="546" cy="137" r="6" fill="#83c9e6"/><path d="M537 156v-3a9 9 0 0 1 18 0v3" fill="none" stroke="#83c9e6" stroke-width="2.5" stroke-linecap="round"/>
 <circle cx="568" cy="137" r="6" fill="#83c9e6"/><path d="M559 156v-3a9 9 0 0 1 18 0v3" fill="none" stroke="#83c9e6" stroke-width="2.5" stroke-linecap="round"/>
 <circle cx="590" cy="137" r="6" fill="#83c9e6"/><path d="M581 156v-3a9 9 0 0 1 18 0v3" fill="none" stroke="#83c9e6" stroke-width="2.5" stroke-linecap="round"/>
-<text x="568" y="194" fill="#f3f5f5" font-family="Arial, sans-serif" font-size="17" font-weight="400" text-anchor="middle">Patient team</text>
+<text x="568" y="194" fill="#f3f5f5" font-family="Arial, sans-serif" font-size="17" font-weight="400" text-anchor="middle">Prescription team</text>
 <path d="M568 225V251" stroke="#83c9e6" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
 <rect x="473" y="257" width="190" height="70" rx="10" fill="#172737" stroke="#83c9e6"/>
-<text x="568" y="285" fill="#83c9e6" font-family="Arial, sans-serif" font-size="18" font-weight="600" text-anchor="middle">Service</text>
+<text x="568" y="285" fill="#83c9e6" font-family="Arial, sans-serif" font-size="16" font-weight="600" text-anchor="middle">Prescription service</text>
 <text x="568" y="310" fill="#b1bfcb" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="middle">Own release</text>
 <rect x="675" y="111" width="190" height="114" rx="10" fill="#172737" stroke="#f49a50"/>
 <circle cx="748" cy="137" r="6" fill="#f49a50"/><path d="M739 156v-3a9 9 0 0 1 18 0v3" fill="none" stroke="#f49a50" stroke-width="2.5" stroke-linecap="round"/>
@@ -30,7 +30,7 @@
 <text x="770" y="194" fill="#f3f5f5" font-family="Arial, sans-serif" font-size="17" font-weight="400" text-anchor="middle">Core team</text>
 <path d="M770 225V251" stroke="#83c9e6" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
 <rect x="675" y="257" width="190" height="70" rx="10" fill="#172737" stroke="#f49a50"/>
-<text x="770" y="285" fill="#f49a50" font-family="Arial, sans-serif" font-size="18" font-weight="600" text-anchor="middle">Service</text>
+<text x="770" y="285" fill="#f49a50" font-family="Arial, sans-serif" font-size="18" font-weight="600" text-anchor="middle">Core service</text>
 <text x="770" y="310" fill="#b1bfcb" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="middle">Own release</text>
 <path d="M89 368H351" stroke="#344556" stroke-width="2" fill="none"/>
 <path d="M97.0 345V365" stroke="#83c9e6" stroke-width="2" fill="none"/>
