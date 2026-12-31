@@ -18,9 +18,24 @@ const { title = "Fabio Cozzolino — Personal notebook",
     <button type="button" class="image-lightbox-close" data-image-lightbox-close aria-label="Close image preview">Close</button>
     <img data-image-lightbox-content alt="" />
   </dialog>
-  <!-- Cloudflare Web Analytics -->
-  <script is:inline type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "b064ba991504485890c9319a058ad1d1"}'></script>
-  <!-- End Cloudflare Web Analytics -->
+  <section class="analytics-consent" data-analytics-consent data-site-token="b064ba991504485890c9319a058ad1d1" aria-labelledby="analytics-consent-title" hidden>
+    <div class="analytics-consent-content">
+      <div>
+        <h2 id="analytics-consent-title">Analytics preferences</h2>
+        <p>With your permission, Cloudflare measures page views and performance. You can change your choice at any time. <a href="/privacy/">Privacy policy</a></p>
+      </div>
+      <div class="analytics-consent-actions">
+        <button type="button" data-analytics-deny>Reject analytics</button>
+        <button type="button" data-analytics-accept>Accept analytics</button>
+        <button type="button" data-analytics-close hidden>Close</button>
+      </div>
+      <p class="analytics-consent-status" data-analytics-status role="status" hidden></p>
+    </div>
+  </section>
+  <script>
+    import { setupAnalyticsConsent } from '../scripts/analytics-consent';
+    setupAnalyticsConsent();
+  </script>
   <script>
     const setupImageLightbox = () => {
       const lightbox = document.querySelector<HTMLDialogElement>('[data-image-lightbox]');
