@@ -33,5 +33,7 @@ jobs:
         run: npm run build
       - name: Check legacy Markdown rendering
         run: node --test scripts/markdown-rendering.test.mjs
+      - name: Check analytics consent
+        run: node --test scripts/analytics-consent.test.mjs
       - name: Check SVG optimization
         run: npm run test:svg
